@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Baby 💙</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle at top,#e6f2ff,#ffffff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* INTRO CARD */
+.card{
+    width:92%;
+    max-width:380px;
+    background:#f7fbff;
+    border-radius:22px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+.title{
+    font-size:30px;
+    font-weight:700;
+    color:#1e6fd9;
+    margin-bottom:15px;
+}
+.text{
+    font-size:16px;
+    color:#444;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+.btn{
+    background:linear-gradient(135deg,#1e6fd9,#5aa7ff);
+    border:none;
+    color:#fff;
+    padding:14px 30px;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(30,111,217,.5);
+}
+.footer{
+    margin-top:18px;
+    font-size:14px;
+    color:#666;
+}
+
+/* SCENE */
+#scene{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* CARTOON CAKE WITH 3D EFFECT */
+.cartoon-cake{
+    width:220px;
+    position:relative;
+    cursor:pointer;
+    margin-top:30px;
+    perspective:800px; /* gives depth */
+}
+.top-layer{
+    height:90px;
+    background: linear-gradient(to bottom, #7bb7ff 0%, #4f92e6 100%);
+    border-radius:25px;
+    box-shadow: 
+        0 8px 6px rgba(0,0,0,0.15), 
+        inset 0 6px 10px rgba(255,255,255,0.3), 
+        inset 0 -6px 8px rgba(0,0,0,0.1);
+    position:relative;
+    transform: rotateX(5deg);
+}
+.bottom-layer{
+    height:90px;
+    background: linear-gradient(to bottom, #f7c58a 0%, #e2a96b 100%);
+    border-radius:0 0 30px 30px;
+    box-shadow: 
+        0 8px 6px rgba(0,0,0,0.15),
+        inset 0 6px 10px rgba(255,255,255,0.2),
+        inset 0 -6px 8px rgba(0,0,0,0.1);
+    transform: rotateX(5deg);
+}
+.face{
+    position:absolute;
+    top:28px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+.eye{
+    font-size:20px;
+    margin:0 8px;
+}
+.smile{
+    width:32px;
+    height:16px;
+    border-bottom:4px solid #333;
+    border-radius:0 0 20px 20px;
+    margin:5px auto 0;
+}
+.blush{
+    width:12px;
+    height:8px;
+    background:#ffd1dc;
+    border-radius:50%;
+    position:absolute;
+    top:25px;
+}
+.blush.left{left:-18px}
+.blush.right{right:-18px}
+
+/* STRAWBERRY 3D */
+.strawberry{
+    width:26px;
+    height:26px;
+    background: radial-gradient(circle at top left, #ff6666, #cc0000);
+    border-radius:50%;
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%) rotateX(10deg);
+    box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+}
+.strawberry::before{
+    content:"";
+    width:14px;
+    height:8px;
+    background:#2ecc71;
+    position:absolute;
+    top:-6px;
+    left:6px;
+    border-radius:5px;
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.2);
+}
+
+/* CUT ANIMATION */
+.cut{
+    animation:cutCake 1s forwards;
+}
+@keyframes cutCake{
+    to{
+        transform:scaleX(0);
+        opacity:0;
+    }
+}
+
+/* CONFETTI */
+.confetti{
+    position:fixed;
+    width:8px;
+    height:12px;
+    animation:fall linear forwards;
+}
+
+/* HEARTS */
+.heart{
+    position:fixed;
+    width:12px;
+    height:12px;
+    background:red;
+    transform:rotate(-45deg);
+    animation:fall linear forwards;
+}
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    border-radius:50%;
+}
+.heart::before{
+    top:-6px;
+    left:0;
+}
+.heart::after{
+    left:6px;
+    top:0;
+}
+
+/* FALLING ANIMATION */
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* FINAL TEXT */
+.final{
+    display:none;
+    margin-top:25px;
+    font-size:30px;
+    font-weight:800;
+    color:#1e6fd9;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="intro">
+    <div class="title">Happy Birthday, Baby 💙🎂</div>
+    <div class="text">
+        Today is all about celebrating the most amazing person in my world.
+        I made something sweet just for you… 💙
+    </div>
+    <button class="btn" onclick="start()">Let’s Gooo 💙</button>
+    <div class="footer">Made with endless love 💙</div>
+</div>
+
+<div id="scene">
+    <p style="margin-bottom:12px;color:#444">Tap the cake to cut it 🎂</p>
+
+    <div class="cartoon-cake" id="cake">
+        <div class="strawberry"></div>
+        <div class="top-layer">
+            <div class="face">
+                <span class="eye">•</span>
+                <span class="eye">•</span>
+                <div class="smile"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+        </div>
+        <div class="bottom-layer"></div>
+    </div>
+
+    <div class="final" id="finalText">
+        🎉 HAPPY BIRTHDAY BABY 💙🎂✨
+    </div>
+</div>
+
+<script>
+let confettiInterval;
+
+function start(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("scene").style.display="flex";
+}
+
+document.getElementById("cake").addEventListener("click",()=>{
+    const cake=document.getElementById("cake");
+    cake.classList.add("cut");
+
+    document.getElementById("finalText").style.display="block";
+
+    if(!confettiInterval){
+        confettiInterval=setInterval(()=>{
+            createConfetti();
+            createHearts();
+        },200);
+    }
+});
+
+function createConfetti(){
+    for(let i=0;i<6;i++){
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        c.style.animationDuration=2+Math.random()*3+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),5000);
+    }
+}
+
+function createHearts(){
+    for(let i=0;i<3;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        h.style.top="-10px";
+        h.style.animationDuration=3+Math.random()*2+"s";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),5000);
+    }
+}
+</script>
+
+</body>
+</html>
